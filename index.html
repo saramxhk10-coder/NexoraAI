@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora AI — AI Revenue Systems for High-Volume Sales Teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070A;
+    --bg-elevated:#0D0D12;
+    --surface:#15151C;
+    --surface-2:#1B1B24;
+    --border:rgba(255,255,255,0.08);
+    --border-strong:rgba(255,255,255,0.14);
+    --lavender:#9B87F5;
+    --lavender-deep:#6C4FE0;
+    --lavender-glow:#C9B8FF;
+    --text:#F4F2F8;
+    --text-muted:#9C99A8;
+    --text-dim:#676474;
+    --success:#7CE0C4;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lavender-deep);color:#fff;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  :focus-visible{outline:2px solid var(--lavender);outline-offset:3px;}
+
+  /* background ambience */
+  .noise-grid{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(155,135,245,0.10), transparent 40%),
+      radial-gradient(circle at 85% 25%, rgba(108,79,224,0.08), transparent 45%);
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,7,10,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:19px;letter-spacing:-0.01em;}
+  .logo-mark{width:30px;height:auto;object-fit:contain;flex-shrink:0;display:block;filter:drop-shadow(0 0 10px rgba(155,135,245,0.35));}
+  .nav-links{display:flex;gap:36px;font-size:14.5px;color:var(--text-muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    padding:11px 22px;border-radius:999px;
+    background:var(--lavender);color:#0A0A0F;
+    font-weight:600;font-size:14px;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 0 0 rgba(155,135,245,0);
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(155,135,245,0.35);}
+  .nav-mobile-hide{display:flex;}
+  @media(max-width:860px){.nav-mobile-hide{display:none;}}
+
+  /* SECTION shared */
+  section{position:relative;z-index:1;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.12em;
+    color:var(--lavender-glow);text-transform:uppercase;
+    padding:6px 14px;border:1px solid rgba(155,135,245,0.3);
+    border-radius:999px;background:rgba(155,135,245,0.06);
+    margin-bottom:24px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lavender);box-shadow:0 0 8px var(--lavender);}
+  h1,h2,h3{font-family:'Space Grotesk';font-weight:600;letter-spacing:-0.02em;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:16px;}
+  .section-head p{font-size:17px;color:var(--text-muted);line-height:1.6;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* HERO */
+  .hero{padding:96px 0 60px;position:relative;}
+  .hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  @media(max-width:960px){.hero-inner{grid-template-columns:1fr;}}
+  .hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.06;margin-bottom:22px;}
+  .hero h1 em{font-style:normal;color:var(--lavender-glow);
+    background:linear-gradient(90deg,#C9B8FF,#9B87F5);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.sub{font-size:18px;color:var(--text-muted);line-height:1.65;max-width:520px;margin-bottom:36px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+  .btn-primary{
+    padding:15px 28px;border-radius:999px;background:var(--lavender);color:#0A0A0F;
+    font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s;
+    box-shadow:0 0 0 rgba(155,135,245,0);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(155,135,245,0.35);}
+  .btn-ghost{
+    padding:15px 26px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text);
+    font-weight:500;font-size:15px;transition:border-color .2s,background .2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-ghost:hover{border-color:var(--lavender);background:rgba(155,135,245,0.06);}
+  .stat-strip{display:flex;gap:0;border-top:1px solid var(--border);padding-top:28px;}
+  .stat{flex:1;padding-right:24px;}
+  .stat .num{font-family:'JetBrains Mono';font-size:26px;color:var(--lavender-glow);font-weight:500;}
+  .stat .label{font-size:12.5px;color:var(--text-dim);margin-top:4px;letter-spacing:0.02em;}
+
+  /* LEAK MAP SIGNATURE VISUAL */
+  .leakmap-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:20px;
+    padding:28px;position:relative;overflow:hidden;
+  }
+  .leakmap-card::before{
+    content:'';position:absolute;inset:-40% -40% auto auto;width:60%;height:60%;
+    background:radial-gradient(circle,rgba(155,135,245,0.18),transparent 70%);pointer-events:none;
+  }
+  .leakmap-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-family:'JetBrains Mono';font-size:12px;color:var(--text-dim);}
+  .leakmap-top .dot{width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;margin-right:6px;box-shadow:0 0 6px var(--success);}
+  svg#leakSvg{width:100%;height:auto;display:block;}
+  .leakmap-caption{margin-top:16px;font-size:13px;color:var(--text-dim);display:flex;justify-content:space-between;font-family:'JetBrains Mono';}
+  .leakmap-caption .sealed{color:var(--success);}
+
+  /* LOGO / TRUST STRIP */
+  .trust-strip{padding:44px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .trust-strip p{text-align:center;font-size:12.5px;letter-spacing:0.1em;color:var(--text-dim);text-transform:uppercase;font-family:'JetBrains Mono';margin-bottom:26px;}
+  .trust-logos{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;opacity:0.55;}
+  .trust-logos span{font-family:'Space Grotesk';font-size:16px;color:var(--text-muted);}
+
+  /* PROBLEM / LEAK LIST */
+  .problem{padding:120px 0;}
+  .leak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+  @media(max-width:860px){.leak-grid{grid-template-columns:1fr;}}
+  .leak-item{background:var(--bg-elevated);padding:32px 28px;transition:background .25s;}
+  .leak-item:hover{background:var(--surface-2);}
+  .leak-item .lnum{font-family:'JetBrains Mono';font-size:12px;color:var(--lavender-glow);margin-bottom:14px;display:block;}
+  .leak-item h3{font-size:17px;margin-bottom:8px;}
+  .leak-item p{font-size:14.5px;color:var(--text-muted);line-height:1.55;}
+
+  /* SERVICES */
+  .services{padding:120px 0;background:var(--bg-elevated);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .service-list{display:flex;flex-direction:column;}
+  .service-row{
+    display:grid;grid-template-columns:64px 1.1fr 1.4fr;gap:32px;padding:34px 0;
+    border-top:1px solid var(--border);align-items:start;
+  }
+  .service-row:last-child{border-bottom:1px solid var(--border);}
+  @media(max-width:760px){.service-row{grid-template-columns:1fr;gap:12px;}}
+  .service-row .sidx{font-family:'JetBrains Mono';color:var(--text-dim);font-size:14px;}
+  .service-row h3{font-size:20px;margin-bottom:6px;}
+  .service-row .tag{font-family:'JetBrains Mono';font-size:11.5px;color:var(--lavender-glow);letter-spacing:0.06em;text-transform:uppercase;}
+  .service-row p{color:var(--text-muted);font-size:15px;line-height:1.6;}
+  .service-row .outcome{margin-top:10px;font-size:13.5px;color:var(--success);font-family:'JetBrains Mono';}
+
+  /* PROCESS */
+  .process{padding:120px 0;}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  @media(max-width:860px){.process-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.process-grid{grid-template-columns:1fr;}}
+  .proc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;position:relative;}
+  .proc-card .pnum{font-family:'JetBrains Mono';font-size:34px;color:rgba(155,135,245,0.35);font-weight:500;margin-bottom:18px;}
+  .proc-card h3{font-size:17px;margin-bottom:8px;}
+  .proc-card p{font-size:14px;color:var(--text-muted);line-height:1.55;}
+
+  /* CASE STUDIES */
+  .cases{padding:120px 0;background:var(--bg-elevated);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:900px){.case-grid{grid-template-columns:1fr;}}
+  .case-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;height:100%;}
+  .case-card .industry{font-family:'JetBrains Mono';font-size:11.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px;}
+  .case-card .result{font-size:34px;font-family:'Space Grotesk';color:var(--lavender-glow);margin-bottom:6px;}
+  .case-card .metric-label{font-size:13px;color:var(--text-muted);margin-bottom:22px;}
+  .case-card .quote{font-size:14.5px;color:var(--text-muted);line-height:1.6;border-top:1px solid var(--border);padding-top:18px;margin-top:auto;font-style:italic;}
+  .case-card .who{margin-top:14px;font-size:13px;color:var(--text-dim);}
+  .case-note{margin-top:28px;font-size:13px;color:var(--text-dim);font-family:'JetBrains Mono';}
+
+  /* TRUST / AUTHORITY */
+  .authority{padding:120px 0;}
+  .auth-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:860px){.auth-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.auth-grid{grid-template-columns:1fr;}}
+  .auth-card{padding:26px 4px;}
+  .auth-card .icon{width:38px;height:38px;border-radius:10px;background:rgba(155,135,245,0.1);border:1px solid rgba(155,135,245,0.25);margin-bottom:16px;display:flex;align-items:center;justify-content:center;color:var(--lavender-glow);font-family:'JetBrains Mono';font-size:14px;}
+  .auth-card h3{font-size:15.5px;margin-bottom:6px;}
+  .auth-card p{font-size:13.5px;color:var(--text-muted);line-height:1.55;}
+
+  /* FAQ */
+  .faq{padding:120px 0;background:var(--bg-elevated);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--border);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;color:var(--text);
+    font-family:'Space Grotesk';font-size:16.5px;padding:24px 0;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+  }
+  .faq-q .plus{font-family:'JetBrains Mono';color:var(--lavender-glow);font-size:20px;transition:transform .3s;flex-shrink:0;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{font-size:14.5px;color:var(--text-muted);line-height:1.65;padding-bottom:24px;max-width:640px;}
+
+  /* CTA FOOTER */
+  .cta-final{padding:130px 0;text-align:center;position:relative;}
+  .cta-final::before{
+    content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:600px;height:600px;background:radial-gradient(circle,rgba(155,135,245,0.14),transparent 70%);
+    pointer-events:none;
+  }
+  .cta-final h2{font-size:clamp(30px,5vw,48px);max-width:700px;margin:0 auto 20px;line-height:1.15;position:relative;}
+  .cta-final p{color:var(--text-muted);font-size:17px;margin-bottom:36px;position:relative;}
+
+  footer{border-top:1px solid var(--border);padding:56px 0 40px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:40px;}
+  .footer-col h4{font-family:'JetBrains Mono';font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;}
+  .footer-col a{display:block;font-size:14px;color:var(--text-muted);margin-bottom:10px;transition:color .2s;}
+  .footer-col a:hover{color:var(--text);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--border);padding-top:24px;font-size:13px;color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<div class="noise-grid"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">
+        <img src="assets/nexora-mark.png" alt="Nexora AI" class="logo-mark">
+        Nexora AI
+      </div>
+      <div class="nav-links nav-mobile-hide">
+        <a href="#problem">The Leak</a>
+        <a href="#services">Systems</a>
+        <a href="#process">Process</a>
+        <a href="#cases">Results</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="#audit" class="nav-cta">Book a Revenue Audit</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="reveal in">
+        <div class="eyebrow">AI Revenue Systems, Not Chatbots</div>
+        <h1>Your leads aren't lost.<br>They're <em>leaking</em>.</h1>
+        <p class="sub">Nexora AI builds custom AI systems that capture, qualify, route, and follow up on every inbound lead — before your competitors do. No generic chatbots. No dashboards nobody opens. Just fewer leaks and more closed deals.</p>
+        <div class="cta-row">
+          <a href="#audit" class="btn-primary">Book a Revenue Audit →</a>
+          <a href="#leakmap" class="btn-ghost">See where you're leaking</a>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><div class="num">&lt;60s</div><div class="label">AVG. LEAD RESPONSE TIME</div></div>
+          <div class="stat"><div class="num">100%</div><div class="label">FOLLOW-UPS COMPLETED</div></div>
+          <div class="stat"><div class="num">24/7</div><div class="label">QUALIFICATION &amp; ROUTING</div></div>
+        </div>
+      </div>
+
+      <div class="leakmap-card reveal in" id="leakmap">
+        <div class="leakmap-top">
+          <span><span class="dot"></span>LIVE SYSTEM VIEW</span>
+          <span>PIPELINE.NEXORA</span>
+        </div>
+        <svg id="leakSvg" viewBox="0 0 460 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- funnel -->
+          <path d="M40 30 H420 L280 150 V230 H180 V150 Z" stroke="#39374A" stroke-width="1.5" fill="rgba(255,255,255,0.02)"/>
+          <!-- crack leak points -->
+          <circle cx="150" cy="60" r="3" fill="#FF8A8A" class="leakdot"/>
+          <circle cx="330" cy="80" r="3" fill="#FF8A8A" class="leakdot"/>
+          <circle cx="200" cy="150" r="3" fill="#FF8A8A" class="leakdot"/>
+          <!-- leaking droplets (pre-seal) -->
+          <g id="drops" opacity="0.9">
+            <circle cx="150" cy="70" r="2.4" fill="#FF8A8A"/>
+            <circle cx="330" cy="92" r="2.4" fill="#FF8A8A"/>
+            <circle cx="200" cy="160" r="2.4" fill="#FF8A8A"/>
+          </g>
+          <!-- lavender seal grid overlay -->
+          <g id="sealGrid" stroke="#9B87F5" stroke-width="1" opacity="0">
+            <line x1="40" y1="30" x2="420" y2="30"/>
+            <line x1="280" y1="150" x2="420" y2="30"/>
+            <line x1="180" y1="150" x2="40" y2="30"/>
+            <line x1="180" y1="230" x2="280" y2="230"/>
+          </g>
+          <!-- output stream into revenue -->
+          <path id="outStream" d="M230 230 V270" stroke="#7CE0C4" stroke-width="2" stroke-linecap="round" opacity="0"/>
+          <text x="230" y="292" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#7CE0C4" opacity="0">REVENUE SECURED</text>
+        </svg>
+        <div class="leakmap-caption">
+          <span>3 leak points detected</span>
+          <span class="sealed" id="sealStatus">sealing…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <p>Built for teams managing high inbound volume across</p>
+    <div class="trust-logos">
+      <span>Real Estate Brokerages</span>
+      <span>High-Ticket Sales Teams</span>
+      <span>Dubai &amp; UAE Enterprises</span>
+      <span>US Sales Organizations</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Real Problem</div>
+      <h2>You're not losing to competitors. You're losing to your own pipeline.</h2>
+      <p>Most agencies sell you more leads. We start by asking where the leads you already paid for are disappearing to. In almost every account we audit, the answer is the same seven leaks.</p>
+    </div>
+    <div class="leak-grid reveal">
+      <div class="leak-item"><span class="lnum">01</span><h3>Slow response times</h3><p>A lead goes cold after 5 minutes. Most teams respond in hours, if at all.</p></div>
+      <div class="leak-item"><span class="lnum">02</span><h3>Missed follow-ups</h3><p>Reps get busy, leads fall through, and nobody notices until the deal is gone.</p></div>
+      <div class="leak-item"><span class="lnum">03</span><h3>Poor lead routing</h3><p>The right lead reaches the wrong agent, or no one, because routing is manual and inconsistent.</p></div>
+      <div class="leak-item"><span class="lnum">04</span><h3>CRM neglect</h3><p>Your CRM has the data. Nobody logs it, updates it, or acts on it in real time.</p></div>
+      <div class="leak-item"><span class="lnum">05</span><h3>WhatsApp chaos</h3><p>Deals move through WhatsApp, but nothing there is tracked, qualified, or routed.</p></div>
+      <div class="leak-item"><span class="lnum">06</span><h3>Manual qualification</h3><p>Every lead gets treated the same, so your best-fit buyers wait behind dead ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Systems We Build</div>
+      <h2>Seven systems. One goal: stop the leak, close the deal.</h2>
+      <p>Every system is custom-built into your existing CRM and channels — not a bolt-on chatbot you have to work around.</p>
+    </div>
+    <div class="service-list reveal">
+      <div class="service-row">
+        <div class="sidx">01</div>
+        <div><div class="tag">Capture</div><h3>AI Lead Capture</h3></div>
+        <div><p>Every inbound lead — from your website, WhatsApp, Instagram, calls, or property portals — is captured the moment it arrives, with zero manual entry.</p><div class="outcome">→ Zero leads sitting unlogged in an inbox</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sidx">02</div>
+        <div><div class="tag">Qualify</div><h3>AI Lead Qualification</h3></div>
+        <div><p>An AI system engages every new lead in seconds, asks the questions your top rep would ask, and scores intent and budget before a human ever gets involved.</p><div class="outcome">→ Reps only speak to leads worth speaking to</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sidx">03</div>
+        <div><div class="tag">Route</div><h3>Smart Lead Routing</h3></div>
+        <div><p>Qualified leads are routed instantly to the right agent, based on territory, workload, language, or deal size — with a full audit trail of who got what and when.</p><div class="outcome">→ No lead sits waiting for the "next available" agent</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sidx">04</div>
+        <div><div class="tag">Follow Up</div><h3>AI Follow-Up Automation</h3></div>
+        <div><p>Automated, personalized follow-up sequences run across WhatsApp, SMS, and email until a lead responds, books, or is disqualified — so nothing goes cold from neglect.</p><div class="outcome">→ Every lead gets followed up, every time</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sidx">05</div>
+        <div><div class="tag">Operate</div><h3>CRM Workflow Automation</h3></div>
+        <div><p>We rebuild your CRM's workflows so status updates, task assignment, and reporting happen automatically — your CRM finally reflects what's actually happening.</p><div class="outcome">→ Your CRM becomes a source of truth, not a chore</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sidx">06</div>
+        <div><div class="tag">Scale</div><h3>Revenue Operations Systems</h3></div>
+        <div><p>A full operating layer connecting marketing, sales, and CRM data into one accountable system with live visibility into conversion at every stage.</p><div class="outcome">→ Leadership sees exactly where revenue is won or lost</div></div>
+      </div>
+      <div class="service-row">
+        <div class="sidx">07</div>
+        <div><div class="tag">Extend</div><h3>Custom AI Business Automation</h3></div>
+        <div><p>Beyond the pipeline: bespoke AI systems for whatever manual process is quietly costing your team hours every week.</p><div class="outcome">→ Built around your business, not a template</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How We Work</div>
+      <h2>A four-stage build, not a subscription to a widget.</h2>
+    </div>
+    <div class="process-grid reveal">
+      <div class="proc-card"><div class="pnum">01</div><h3>Audit</h3><p>We map your current lead flow end-to-end and quantify exactly where revenue is leaking, in dollars.</p></div>
+      <div class="proc-card"><div class="pnum">02</div><h3>Build</h3><p>We design and build the exact system your leak points require — capture, qualification, routing, and follow-up, wired into your CRM.</p></div>
+      <div class="proc-card"><div class="pnum">03</div><h3>Install</h3><p>The system goes live inside your CRM and channels — no rip-and-replace, no retraining your whole team.</p></div>
+      <div class="proc-card"><div class="pnum">04</div><h3>Operate</h3><p>We monitor, tune, and report on performance monthly, so the system keeps improving with your business.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Results</div>
+      <h2>What a sealed pipeline looks like</h2>
+      <p>A snapshot of the outcomes our systems are built to produce. Full client results and logos are shared during your revenue audit under NDA.</p>
+    </div>
+    <div class="case-grid reveal">
+      <div class="case-card">
+        <div class="industry">Real Estate Brokerage · UAE</div>
+        <div class="result">4.6×</div>
+        <div class="metric-label">More qualified appointments booked per month</div>
+        <p class="quote">"We were drowning in WhatsApp leads with no way to track them. Now every conversation is logged, scored, and routed before our agents even see it."</p>
+        <div class="who">Managing Partner, 40+ agent brokerage</div>
+      </div>
+      <div class="case-card">
+        <div class="industry">High-Ticket Sales Team · USA</div>
+        <div class="result">91%</div>
+        <div class="metric-label">Reduction in average first-response time</div>
+        <p class="quote">"Leads used to sit for hours. Now they get a relevant reply within a minute, day or night, and our closers only work booked, qualified calls."</p>
+        <div class="who">VP of Sales, B2B services firm</div>
+      </div>
+      <div class="case-card">
+        <div class="industry">Real Estate Group · UAE &amp; USA</div>
+        <div class="result">$0</div>
+        <div class="metric-label">Marketing spend wasted on unlogged leads</div>
+        <p class="quote">"For the first time, marketing and sales are looking at the same numbers. We know exactly what's converting and what isn't."</p>
+        <div class="who">Head of Growth, multi-market brokerage</div>
+      </div>
+    </div>
+    <div class="case-note">* Figures shown are illustrative targets based on typical engagements — replace with verified client metrics as case studies are published.</div>
+  </div>
+</section>
+
+<!-- AUTHORITY / TRUST -->
+<section class="authority" id="authority">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Enterprise Teams Trust Nexora</div>
+      <h2>Built like infrastructure, not a plugin.</h2>
+    </div>
+    <div class="auth-grid reveal">
+      <div class="auth-card"><div class="icon">01</div><h3>Custom-built, not templated</h3><p>Every system is built around your CRM, your channels, and your sales process — not a one-size-fits-all bot.</p></div>
+      <div class="auth-card"><div class="icon">02</div><h3>Works where your leads already are</h3><p>WhatsApp, Instagram, property portals, web forms, and phone — one system, every channel.</p></div>
+      <div class="auth-card"><div class="icon">03</div><h3>Enterprise-grade data handling</h3><p>Your lead and client data stays inside your CRM and infrastructure. We build on top of it, not around it.</p></div>
+      <div class="auth-card"><div class="icon">04</div><h3>Full accountability, always visible</h3><p>Every routing decision, follow-up, and qualification score is logged and reportable — no black box.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Before you book the audit</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+
+      <div class="faq-item">
+        <button class="faq-q">Is this just another chatbot? <span class="plus">+</span></button>
+        <div class="faq-a"><p>No. A chatbot answers questions. What we build is a full system that captures, qualifies, routes, and follows up on leads inside your existing CRM and workflows — the chat interface is just one small part of it.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Which CRMs and channels do you work with? <span class="plus">+</span></button>
+        <div class="faq-a"><p>We build on top of the tools you already use — including HubSpot, Salesforce, Zoho, and property-specific CRMs — and connect the channels your leads actually come through, including WhatsApp, Instagram, web forms, and phone.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">We're based outside the US — can you still work with us? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. We work with teams across the UAE, US, and other markets, and design every system to run across time zones and languages, with WhatsApp-first workflows for markets where that's the primary sales channel.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does implementation take? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Most systems go live within 3–6 weeks of the audit, depending on the complexity of your current CRM and lead sources. You'll see the full timeline after your audit.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do we need to replace our current CRM? <span class="plus">+</span></button>
+        <div class="faq-a"><p>No. We build inside your existing CRM wherever possible. Replacing your CRM is rarely the fix — fixing what happens before and after a lead hits it usually is.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What does the Revenue Audit actually involve? <span class="plus">+</span></button>
+        <div class="faq-a"><p>A structured review of your current lead flow, response times, and CRM data to identify exactly where leads are being lost and what it's costing you — delivered as a clear report, no obligation to proceed.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final" id="audit">
+  <div class="wrap">
+    <h2>Every day you wait, another lead leaks out.</h2>
+    <p>Book a Revenue Audit and see exactly where — in dollars — before you spend another cent on ads.</p>
+    <a href="#" class="btn-primary">Book a Revenue Audit →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:280px;">
+        <div class="logo" style="margin-bottom:14px;"><img src="assets/nexora-mark.png" alt="Nexora AI" class="logo-mark">Nexora AI</div>
+        <p style="font-size:13.5px;color:var(--text-dim);line-height:1.6;">Custom AI revenue systems for real estate and high-ticket sales teams in the UAE and USA.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Systems</h4>
+        <a href="#services">Lead Capture</a>
+        <a href="#services">Lead Qualification</a>
+        <a href="#services">Lead Routing</a>
+        <a href="#services">Follow-Up Automation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#process">Process</a>
+        <a href="#cases">Results</a>
+        <a href="#faq">FAQ</a>
+        <a href="#audit">Book an Audit</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@nexoraai.com">hello@nexoraai.com</a>
+        <a href="#">UAE · Dubai</a>
+        <a href="#">USA · Remote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nexora AI. All rights reserved.</span>
+      <span>Privacy Policy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null;});
+      if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight+'px'; }
+    });
+  });
+
+  // leak map animation: droplets leak, then lavender grid seals them, then output stream flows
+  function animateLeakMap(){
+    const drops = document.getElementById('drops');
+    const grid = document.getElementById('sealGrid');
+    const stream = document.getElementById('outStream');
+    const text = document.querySelector('#leakSvg text');
+    const status = document.getElementById('sealStatus');
+    let dripY = 0;
+    const dripInterval = setInterval(()=>{
+      dripY += 3;
+      drops.querySelectorAll('circle').forEach((c,i)=>{
+        c.setAttribute('cy', parseFloat(c.getAttribute('cy'))+0.6);
+        c.setAttribute('opacity', Math.max(0, 1-dripY/40));
+      });
+    },80);
+    setTimeout(()=>{
+      clearInterval(dripInterval);
+      grid.style.transition='opacity 1s ease';
+      grid.style.opacity='1';
+      status.textContent='sealed';
+    },2200);
+    setTimeout(()=>{
+      stream.style.transition='opacity 1s ease';
+      stream.style.opacity='1';
+      text.style.transition='opacity 1s ease';
+      text.style.opacity='1';
+    },3200);
+  }
+  animateLeakMap();
+  setInterval(()=>{
+    document.getElementById('drops').querySelectorAll('circle').forEach((c,i)=>{
+      const base = [70,92,160][i];
+      c.setAttribute('cy', base); c.setAttribute('opacity', 0.9);
+    });
+    document.getElementById('sealGrid').style.opacity='0';
+    document.getElementById('outStream').style.opacity='0';
+    document.querySelector('#leakSvg text').style.opacity='0';
+    document.getElementById('sealStatus').textContent='sealing…';
+    animateLeakMap();
+  },7000);
+</script>
+
+</body>
+</html>
